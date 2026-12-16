@@ -77,6 +77,12 @@ h1,h2,h3,h4,h5,h6,p {
     letter-spacing: 0.05rem;
 }
 
+figure {
+  margin: 0;
+  margin-block-start: 0;
+  margin-inline-start: 0;
+}
+
 .heading {
     font-size: 3rem;
 }
@@ -260,7 +266,7 @@ video {
 #express-videos .block {
     white-space: nowrap;
     height: 100%;
-    background-color: var(--color-darkgrey);
+    /* background-color: var(--color-darkgrey); */
 }
 
 #express-videos video {
