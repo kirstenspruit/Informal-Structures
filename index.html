@@ -21,10 +21,11 @@
             A peer-to-peer space for artists working outside institutional frameworks
           </div>
           <div class="POI granada closed">
-            Granada, Spain
+            <span>Granada, </span><span>Spain</span>
           </div>
           <div class="POI local-data closed">
-            <span id="local-time" class="local-data__item"></span> <span id="date" class="local-data__item"></span>
+            <span id="local-time" class="local-data__item"></span> 
+            <span id="date" class="local-data__item"></span>
           </div>
         </div>
 
@@ -161,10 +162,27 @@ function formatDate(dateStr) {
     return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
 }
 
+function decode(str) {
+    const el = document.createElement('textarea');
+    el.innerHTML = str;
+    return el.value;
+}
+
 function blockMeta(block) {
+    const title = block.title
+        ? `<h3>${esc(decode(block.title))}</h3>`
+        : '';
+    const description = block.description?.plain
+        ? `<p>${esc(decode(block.description.plain))}</p>`
+        : '';
+
+    return title + description;
+}
+
+
+function blockDate(block) {
     const date = formatDate(block.connection?.connected_at || block.created_at);
-    const parts = [block.title, date, block.description?.plain].filter(Boolean);
-    return `<p>${parts.map(esc).join(' · ')}</p>`;
+    return `<p>${date}</p>`;
 }
 
 // Builds one <li>. Returns the li, or null for blocks that should be skipped.
@@ -177,35 +195,43 @@ function renderBlock(block) {
         const url = block.source?.url || '#';
         li.innerHTML = `
 <article class="block__inner">
+<div class="block__date POI">${blockDate(block)}</div>
 <h2 class="block__title">
     <a class="block__link link-arrow" href="${esc(url)}">${esc(block.title || block.source?.url)}</a>
 </h2>
 ${block.description?.html ? `<div class="block__description">${block.description.html}</div>` : ''}
-<div class="block__meta POI">${blockMeta(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
 </article>`;
 
     } else if (block.type === 'Image') {
         li.innerHTML = `
-<figure class="block__inner">
+<div class="block__inner">
+<div class="block__date POI">${blockDate(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
+<div>
+<figure class="block__figure">
 <img class="block__image" loading="lazy" decoding="async" src="${esc(block.image?.medium?.src || block.image?.src)}" alt="${esc(block.image?.alt_text || block.title || '')}">
-${block.title ? `<figcaption class="block__caption"><h2 class="block__title">${esc(block.title)}</h2></figcaption>` : ''}
-<div class="block__meta POI">${blockMeta(block)}</div>
-</figure>`;
+</figure>
+</div>
+</div>`;
 
     } else if (block.type === 'Text') {
         li.innerHTML = `
 <article class="block__inner">
-${block.title ? `<h2 class="block__title">${esc(block.title)}</h2>` : ''}
+<div class="block__date POI">${blockDate(block)}</div>
+<div>
+<div class="block__meta ">${blockMeta(block)}</div>
 <div class="block__content">${block.content?.html || ''}</div>
-<div class="block__meta POI">${blockMeta(block)}</div>
+</div>
 </article>`;
 
     } else if (block.type === 'Embed') {
         li.innerHTML = `
 <figure class="block__inner">
+<div class="block__date POI">${blockDate(block)}</div>
 ${block.title ? `<h2 class="block__title">${esc(block.title)}</h2>` : ''}
 <div class="block__embed">${block.embed?.html || ''}</div>
-<div class="block__meta POI">${blockMeta(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
 </figure>`;
 
     } else if (block.type === 'Attachment') {
@@ -221,20 +247,22 @@ ${block.title ? `<h2 class="block__title">${esc(block.title)}</h2>` : ''}
         // assigned by lazyVideos() when the video scrolls near the viewport.
         li.innerHTML = `
 <figure class="block__inner">
+<div class="block__date POI">${blockDate(block)}</div>
 ${isVideo ? `<video muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-src="${esc(fileUrl)}" ${thumb ? `poster="${esc(thumb)}"` : ''} class="block__video"></video>` : ''}
 ${isAudio ? `<audio controls preload="none"><source src="${esc(fileUrl)}" type="${esc(mime)}"></audio>` : ''}
 ${!isVideo && thumb ? `<img class="block__image" loading="lazy" decoding="async" src="${esc(thumb)}" alt="${esc(title)}">` : ''}
 <figcaption class="block__caption">
     <h2 class="block__title"><a class="block__link" href="${esc(fileUrl || '#')}">${esc(title)}</a></h2>
 </figcaption>
-<div class="block__meta POI">${blockMeta(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
 </figure>`;
 
     } else if (block.type === 'Channel') {
         li.innerHTML = `
 <article class="block__inner">
+<div class="block__date POI">${blockDate(block)}</div>
 <h2 class="block__title"><a class="block__link" href="https://www.are.na/channel/${esc(block.slug)}">${esc(block.title)}</a></h2>
-<div class="block__meta POI">${blockMeta(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
 </article>`;
 
     } else {
@@ -415,6 +443,30 @@ const lightboxImg = lightbox.querySelector('img');
 let requested = '';   // the large image we are currently waiting for
 
 document.getElementById('library').addEventListener('click', e => {
+    const img = e.target.closest('img');
+    if (!img) return;
+
+    // 1. Show the grid image straight away (it is already downloaded)
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('open');
+
+    // 2. Fetch the large version in the background and swap it in when ready
+    const large = img.dataset.large;
+    requested = large;
+    if (!large) return;
+
+    const loader = new Image();
+    loader.src = large;
+    loader.decode()
+        .then(() => {
+            // Ignore it if the viewer has closed or opened another book
+            if (requested === large) lightboxImg.src = large;
+        })
+        .catch(() => {});   // failed: keep showing the smaller version
+});
+
+document.getElementById('bulletin').addEventListener('click', e => {
     const img = e.target.closest('img');
     if (!img) return;
 
