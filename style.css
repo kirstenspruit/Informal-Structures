@@ -30,6 +30,8 @@
     --border-image: url(squares_2.svg) 24 round;
     --border-squares-thick: 10px solid transparent;
     --border-image-thick: url(squares_2.svg) 32 round;
+
+    --section-max-width: 1200px;
 }
 
 [data-theme="dark"] { 
@@ -158,6 +160,8 @@ video {
 
 .channel__header {
   margin: 1rem 0;
+  max-width: 1200px;
+  margin: 1rem auto;
 }
 
 .channel__title {
@@ -540,6 +544,8 @@ video {
   gap: 6px;
   margin: 1rem 0;
   align-items: end;
+  max-width: 1200px;
+  margin: 0 auto 1rem auto;
 }
 
 #library img {
