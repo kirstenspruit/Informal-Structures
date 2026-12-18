@@ -603,10 +603,6 @@ video {
   background-image: url(squares_2.svg);
   background-repeat: repeat;
   background-size: 12px;
-  
-  
-  
-  
 }
 .footer-section {
   text-align: center;
@@ -614,7 +610,7 @@ video {
   margin: 0 auto;
   width: 70Vw;
   max-width: 660px;
-  background-color: var(--color-lightgrey);
+  background-color: var(--color-bg);
   
 }
 .footer-section p {
