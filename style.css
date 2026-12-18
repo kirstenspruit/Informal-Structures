@@ -364,6 +364,9 @@ video {
   overflow-x: scroll;
   /* border: var(--border-squares); */
   /* border-image: var(--border-image); */
+  background-image: url(squares_2.svg);
+  background-repeat: repeat;
+  background-size: 12px;
 }
 #express-videos .block {
     white-space: nowrap;
