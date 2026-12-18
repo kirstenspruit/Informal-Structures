@@ -651,6 +651,11 @@ video {
   justify-content: space-between;
   transition: all 0.5s;
 }
+@media only screen and (max-width: 800px) {
+  .extra-footer {
+    font-size: 0.6rem;
+  }
+}
 #sunrise::before {
   content: "\263C";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
