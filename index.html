@@ -30,7 +30,6 @@
             <span id="date" class="local-data__item"></span>
           </div>
         </div>
-
       <!-- HEADER END -->
         <main>
           <!-- VIDEO START-->
@@ -95,6 +94,18 @@
             <p>Typefaces by<br> <a href="https://www.kiatas.me/">Kia Tasbihgou</a><br>
             (Times Now + Residence)</p>
           </div>
+
+            <div class="extra-footer POI blend closed">
+                <div id="sunrise">
+
+                </div>
+                <div id="sun">
+
+                </div>
+                <div id="sunset">
+
+                </div>
+            </div>
           
         </footer>
          <div class="divider"></div>
@@ -199,11 +210,12 @@ function renderBlock(block) {
         li.innerHTML = `
 <article class="block__inner">
 <div class="block__date POI">${blockDate(block)}</div>
-<h2 class="block__title">
+<div>
+<h3 class="block__title">
     <a class="block__link link-arrow" href="${esc(url)}">${esc(block.title || block.source?.url)}</a>
-</h2>
+</h3>
 ${block.description?.html ? `<div class="block__description">${block.description.html}</div>` : ''}
-<div class="block__meta ">${blockMeta(block)}</div>
+</div>
 </article>`;
 
     } else if (block.type === 'Image') {
@@ -220,22 +232,21 @@ ${block.description?.html ? `<div class="block__description">${block.description
 
     } else if (block.type === 'Text') {
         li.innerHTML = `
-<article class="block__inner">
+<div class="block__inner">
 <div class="block__date POI">${blockDate(block)}</div>
 <div>
 <div class="block__meta ">${blockMeta(block)}</div>
 <div class="block__content">${block.content?.html || ''}</div>
 </div>
-</article>`;
+</div>`;
 
     } else if (block.type === 'Embed') {
         li.innerHTML = `
-<figure class="block__inner">
+<div class="block__inner">
 <div class="block__date POI">${blockDate(block)}</div>
-${block.title ? `<h2 class="block__title">${esc(block.title)}</h2>` : ''}
-<div class="block__embed">${block.embed?.html || ''}</div>
 <div class="block__meta ">${blockMeta(block)}</div>
-</figure>`;
+<div class="block__embed">${block.embed?.html || ''}</div>
+</div>`;
 
     } else if (block.type === 'Attachment') {
         const file = block.attachment || {};
@@ -249,24 +260,22 @@ ${block.title ? `<h2 class="block__title">${esc(block.title)}</h2>` : ''}
         // Videos get no src here: the URL lives in data-src and is
         // assigned by lazyVideos() when the video scrolls near the viewport.
         li.innerHTML = `
-<figure class="block__inner">
+<div class="block__inner">
 <div class="block__date POI">${blockDate(block)}</div>
+<div class="block__meta ">${blockMeta(block)}</div>
+<div>
 ${isVideo ? `<video muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" data-src="${esc(fileUrl)}" ${thumb ? `poster="${esc(thumb)}"` : ''} class="block__video"></video>` : ''}
 ${isAudio ? `<audio controls preload="none"><source src="${esc(fileUrl)}" type="${esc(mime)}"></audio>` : ''}
 ${!isVideo && thumb ? `<img class="block__image" loading="lazy" decoding="async" src="${esc(thumb)}" alt="${esc(title)}">` : ''}
-<figcaption class="block__caption">
-    <h2 class="block__title"><a class="block__link" href="${esc(fileUrl || '#')}">${esc(title)}</a></h2>
-</figcaption>
-<div class="block__meta ">${blockMeta(block)}</div>
-</figure>`;
+</div>
+</div>`;
 
     } else if (block.type === 'Channel') {
         li.innerHTML = `
-<article class="block__inner">
+<div class="block__inner">
 <div class="block__date POI">${blockDate(block)}</div>
-<h2 class="block__title"><a class="block__link" href="https://www.are.na/channel/${esc(block.slug)}">${esc(block.title)}</a></h2>
-<div class="block__meta ">${blockMeta(block)}</div>
-</article>`;
+<h3 class="block__title"><a class="block__link" href="https://www.are.na/channel/${esc(block.slug)}">${esc(block.title)}</a></h3>
+</div>`;
 
     } else {
         // PendingBlock or anything unexpected: skip it

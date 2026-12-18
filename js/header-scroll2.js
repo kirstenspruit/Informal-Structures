@@ -4,6 +4,7 @@ var logo = document.querySelector(".header__site-logo");
 var tagline = document.querySelector(".tagline");
 var granada = document.querySelector(".granada");
 var localData = document.querySelector(".local-data");
+var extrafooter = document.querySelector(".extra-footer");
 var currentPixels = window.scrollY;
 var threshold = window.innerHeight * 0.1; // 10vh
 
@@ -17,21 +18,23 @@ function onScroll() {
         tagline.classList.add("closed");
         granada.classList.remove("closed");
         localData.classList.remove("closed");
+        extrafooter.classList.remove("closed");
     } 
     else {
         tagline.classList.remove("closed");
         granada.classList.add("closed");
         localData.classList.add("closed");
+        extrafooter.classList.add("closed");
     }
 
     // header blend
     if (currentPixels > threshold) {
-        header.classList.add("header--blend");
-        extraheader.classList.add("header--blend");
+        header.classList.add("blend");
+        extraheader.classList.add("blend");
     } 
     else {
-        header.classList.remove("header--blend");
-        extraheader.classList.remove("header--blend");
+        header.classList.remove("blend");
+        extraheader.classList.remove("blend");
     }
 
     // logo

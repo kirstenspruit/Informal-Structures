@@ -11,6 +11,15 @@ async function applySunTheme() {
     const sunrise = new Date(results.sunrise); // ISO strings in UTC, parsed correctly
     const sunset  = new Date(results.sunset);
 
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Madrid"   // Granada's time zone
+    });
+
+    document.getElementById("sunrise").textContent = fmt.format(sunrise);
+    document.getElementById("sunset").textContent  = fmt.format(sunset);
+
     const isDay = now >= sunrise && now < sunset;
     document.documentElement.dataset.theme = isDay ? "light" : "dark";
 
