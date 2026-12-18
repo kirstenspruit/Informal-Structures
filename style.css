@@ -652,21 +652,22 @@ video {
   transition: all 0.5s;
 }
 #sunrise::before {
-  content: "\2191";
+  content: "\263C";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
   margin-right: 0.25rem;
 }
-#sun::before {
-  content: "\2600";
+#sunrise::after {
+  content: "\2191";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
+  margin-left: 0.25rem;
 }
-#sun {
-  font-size: 1.2rem;
-  line-height: 1rem;
-  margin-top: -0.2rem;
+#sunset::before {
+  content: "\2193";
+  font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
+  margin-right: 0.25rem;
 }
 #sunset::after {
-  content: "\2193";
+  content: "\263C";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
   margin-left: 0.25rem;
 }
