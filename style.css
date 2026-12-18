@@ -660,6 +660,8 @@ video {
   content: "\263C";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
   margin-right: 0.25rem;
+  font-size: 1.1em;
+  line-height: 1em;
 }
 #sunrise::after {
   content: "\2191";
@@ -675,6 +677,8 @@ video {
   content: "\263C";
   font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, arial, sans-serif;
   margin-left: 0.25rem;
+  font-size: 1.1em;
+  line-height: 1em;
 }
 
 *, *::before, *::after { 
