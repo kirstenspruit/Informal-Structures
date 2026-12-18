@@ -1,4 +1,5 @@
 var header = document.querySelector(".header");
+var extraheader = document.querySelector(".extra-header");
 var logo = document.querySelector(".header__site-logo");
 var tagline = document.querySelector(".tagline");
 var granada = document.querySelector(".granada");
@@ -26,9 +27,11 @@ function onScroll() {
     // header blend
     if (currentPixels > threshold) {
         header.classList.add("header--blend");
+        extraheader.classList.add("header--blend");
     } 
     else {
         header.classList.remove("header--blend");
+        extraheader.classList.remove("header--blend");
     }
 
     // logo
