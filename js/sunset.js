@@ -1,4 +1,4 @@
-const LAT = 51.9225, LNG = 4.47917; // Rotterdam: change to your place
+const LAT = 37.1773, LNG = -3.5986; // Granada, Spain
 
 async function applySunTheme() {
   try {
